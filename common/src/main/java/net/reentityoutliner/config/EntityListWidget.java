@@ -109,31 +109,33 @@ public class EntityListWidget extends ContainerObjectSelectionList<EntityListWid
             return List.of(checkbox, color);
         }
 
+
         @Override
-        public void extractContent(@NonNull GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, boolean hovered, float partialTick) {
+        public void extractContent(@NonNull GuiGraphicsExtractor guiGraphicsExtractor, boolean b) {
             int widgetHeight = 20;
             int centerY = this.getContentY() + (this.getContentHeight() - widgetHeight) / 2;
 
             // On aligne les deux sur le même centerY
             this.checkbox.setY(centerY + 1);
-            this.checkbox.extractContents(guiGraphics, mouseX, mouseY, partialTick);
+            this.checkbox.extractContents(guiGraphicsExtractor);
 
             if (this.children.contains(this.color)) {
                 this.color.setY(centerY);
-                this.color.extractContents(guiGraphics, mouseX, mouseY, partialTick);
+                this.color.extractContents(guiGraphicsExtractor);
             }
 
+
             //render yourself the tooltips,
-            if (this.checkbox.isMouseOver(mouseX, mouseY)) {
-                guiGraphics.requestCursor(CursorTypes.POINTING_HAND);
-                guiGraphics.tooltip(
+            if (this.checkbox.isMouseOver(guiGraphicsExtractor.mouseX(), guiGraphicsExtractor.mouseY())) {
+                guiGraphicsExtractor.requestCursor(CursorTypes.POINTING_HAND);
+                guiGraphicsExtractor.tooltip(
                         Minecraft.getInstance().font,
                         this.tooltipLines,
-                        mouseX,
-                        mouseY,
+                        guiGraphicsExtractor.mouseX(),
+                        guiGraphicsExtractor.mouseY(),
                         net.minecraft.client.gui.screens.inventory.tooltip.DefaultTooltipPositioner.INSTANCE,
                         null,
-                        true
+                        1
                 );
             }
         }
@@ -177,6 +179,7 @@ public class EntityListWidget extends ContainerObjectSelectionList<EntityListWid
 
             return list;
         }
+
     }
 
     //HEADER ENTRY
@@ -206,14 +209,15 @@ public class EntityListWidget extends ContainerObjectSelectionList<EntityListWid
             return new EntityListWidget.HeaderEntry(category, font);
         }
 
+
         @Override
-        public void extractContent(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, boolean hovered, float partialTick) {
+        public void extractContent(GuiGraphicsExtractor guiGraphicsExtractor, boolean b) {
             int textWidth = font.width(title);
 
             int textX = this.getContentX() + (this.getContentWidth() - textWidth) / 2;
             int textY = this.getContentY() + (this.getContentHeight() - font.lineHeight) / 2;
 
-            guiGraphics.text(
+            guiGraphicsExtractor.text(
                     this.font,
                     this.title,
                     textX,
@@ -232,11 +236,7 @@ public class EntityListWidget extends ContainerObjectSelectionList<EntityListWid
             Constants.LOG.info("HeaderEntry mouseClicked");
             if (event.button() == InputConstants.MOUSE_BUTTON_LEFT) { // Clic gauche
                 //son click button
-                Minecraft.getInstance().getSoundManager().play(
-                        SimpleSoundInstance.forUI(
-                                SoundEvents.UI_BUTTON_CLICK,
-                                1.0F
-                        )
+                Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK)
                 );
                 // 1. Déterminer si on doit tout cocher ou tout décocher
                 boolean allChecked = true;

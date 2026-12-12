@@ -222,12 +222,14 @@ public class ConfigScreen extends Screen {
         save();
     }
 
-    public void extractRenderState(@NonNull GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
-        super.extractRenderState(context, mouseX, mouseY, delta);
-        list.extractRenderState(context, mouseX, mouseY, delta);
+    public void extractRenderState(@NonNull GuiGraphicsExtractor graphics) {
+        super.extractRenderState(graphics);
+        list.extractRenderState(graphics);
         this.setFocused(this.searchField);
-        this.searchField.extractRenderState(context, mouseX, mouseY, delta);
+        this.searchField.extractRenderState(graphics);
+
     }
+
     public boolean mouseDragged(net.minecraft.client.input.@NotNull MouseButtonEvent mouseButtonEvent, double dx, double dy) {
         return list.mouseDragged(mouseButtonEvent, dx, dy);
     }

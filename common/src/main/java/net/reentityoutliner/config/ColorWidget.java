@@ -76,8 +76,9 @@ public class ColorWidget extends Button {
     }
 
     @Override
-    protected void extractContents(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-
+    protected void extractContents(GuiGraphicsExtractor graphics) {
+        var mouseX = graphics.mouseX();
+         var mouseY =        graphics.mouseY();
         this.extractDefaultSprite(graphics);
         if (this.isMouseOver(mouseX, mouseY)) {
             // épaisseur du contour
